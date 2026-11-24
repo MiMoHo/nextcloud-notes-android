@@ -39,6 +39,7 @@ import it.niedermann.owncloud.notes.branding.BrandingUtil;
 import it.niedermann.owncloud.notes.databinding.FragmentNotePreviewBinding;
 import it.niedermann.owncloud.notes.persistence.entity.Note;
 import it.niedermann.owncloud.notes.shared.util.SSOUtil;
+import it.niedermann.owncloud.notes.shared.util.extensions.ScrollViewExtensions;
 import it.niedermann.owncloud.notes.util.NotesExtensionsKt;
 import kotlin.Unit;
 
@@ -78,7 +79,7 @@ public class NotePreviewFragment extends SearchableBaseNoteFragment implements O
         this.setScrollY = () -> {
             if (binding != null) {
                 Log.v("SCROLL set (preview) to", y + "");
-                binding.scrollView.post(() -> binding.scrollView.setScrollY(y));
+                ScrollViewExtensions.restoreScrollY(binding.scrollView, y);
             }
             setScrollY = null;
         };

@@ -42,6 +42,7 @@ import it.niedermann.owncloud.notes.databinding.FragmentNoteEditBinding;
 import it.niedermann.owncloud.notes.persistence.entity.Note;
 import it.niedermann.owncloud.notes.shared.model.ISyncCallback;
 import it.niedermann.owncloud.notes.shared.util.DisplayUtils;
+import it.niedermann.owncloud.notes.shared.util.extensions.ScrollViewExtensions;
 import kotlin.Unit;
 
 public class NoteEditFragment extends SearchableBaseNoteFragment {
@@ -96,7 +97,7 @@ public class NoteEditFragment extends SearchableBaseNoteFragment {
     @Override
     protected void scrollToY(int y) {
         if (binding != null) {
-            binding.scrollView.post(() -> binding.scrollView.setScrollY(y));
+            ScrollViewExtensions.restoreScrollY(binding.scrollView, y);
         }
     }
 
@@ -213,6 +214,7 @@ public class NoteEditFragment extends SearchableBaseNoteFragment {
                 if (sp.getBoolean(getString(R.string.pref_key_font), false)) {
                     binding.editContent.setTypeface(Typeface.MONOSPACE);
                 }
+                scrollToY(note.getScrollY());
 
                 if (lastSelection > 0 && binding.editContent.length() >= lastSelection) {
                     binding.editContent.setSelection(lastSelection);
